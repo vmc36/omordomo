@@ -4,7 +4,6 @@
  box-sizing: border-box;
  margin: 0;
  padding: 0;
- user-select: none;
 }
 
 ul,
@@ -19,8 +18,8 @@ ol {
  --gold: #c9a96e;
  --gold-light: #e0c48a;
  --white: #ffffff;
- --gray: #888888;
- --gray-light: #aaaaaa;
+ --gray: #a19c94;
+ --gray-light: #c9c5be;
  --border: #2a2a2a;
  --section-pad: 100px 0;
 }
@@ -451,8 +450,7 @@ section {
  height: 520px;
  object-fit: cover;
  display: block;
- filter: grayscale(20%);
-}
+ }
 
 .about-image::before {
  content: "";
@@ -571,14 +569,10 @@ section {
  height: 100%;
  object-fit: cover;
  display: block;
- filter: grayscale(80%);
- transition:
-  filter 0.4s,
-  transform 0.4s;
+ transition: transform 0.6s;
 }
 
 .gallery-item:hover img {
- filter: grayscale(0%);
  transform: scale(1.05);
 }
 
@@ -620,7 +614,6 @@ section {
  border-radius: 50%;
  object-fit: cover;
  margin-bottom: 14px;
- filter: grayscale(60%);
 }
 
 .review-name {
@@ -1096,6 +1089,191 @@ footer {
  line-height: 1;
 }
 
+/* ── REFINAMENTOS ── */
+:focus-visible {
+ outline: 2px solid var(--gold);
+ outline-offset: 4px;
+}
+
+/* Leitura mais confortável */
+.nav-links a, .nav-book, .btn-primary, .btn-outline { font-size: 13px; letter-spacing: 1.4px; }
+.section-label, .hero-eyebrow { font-size: 13px; letter-spacing: 2px; color: var(--gold); }
+.section-title { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.12; letter-spacing: 0; text-wrap: balance; }
+.about-body, .booking-cta-desc, .service-desc, .review-text, blockquote.review-text { font-size: 16px; }
+.service-name, .review-name { font-size: 16px; letter-spacing: 1px; }
+.stat-label, .team-role, .contact-link-label, .hours-header-label { font-size: 12px; letter-spacing: 1px; }
+.hours-day, .hours-slot, .booking-divider { font-size: 13px; }
+.contact-link-value { font-size: 14px; text-align: right; }
+.footer-copy { font-size: 13px; }
+
+/* Barra de navegação */
+#navbar { transition: height 0.35s, background 0.3s; }
+.nav-logo img { transition: width 0.35s; }
+#navbar.compacta { height: 76px; background: rgba(10, 10, 10, 0.97); }
+#navbar.compacta .nav-logo img { width: 104px; }
+.nav-links a { position: relative; padding: 8px 0; }
+.nav-links a::after {
+ content: "";
+ position: absolute;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ height: 1px;
+ background: var(--gold);
+ transform: scaleX(0);
+ transform-origin: left;
+ transition: transform 0.35s;
+}
+.nav-links a:hover::after { transform: none; }
+.nav-social .nav-book {
+ font-size: 13px;
+ margin-left: 8px;
+ padding: 11px 20px;
+ background: var(--gold);
+ color: var(--bg);
+ font-family: "Montserrat", sans-serif;
+ font-weight: 700;
+ text-transform: uppercase;
+}
+.nav-social .nav-book:hover { background: var(--gold-light); color: var(--bg); }
+.btn-primary, .btn-booksy { background: var(--gold); }
+.btn-primary:hover, .btn-booksy:hover { background: var(--gold-light); }
+html { scroll-padding-top: 76px; }
+
+/* Abertura: vídeo vertical inteiro, em moldura, no computador */
+.hero-media { position: absolute; inset: 0; }
+.hero-title span { display: block; overflow: hidden; }
+.hero-title b { display: block; font-weight: 900; animation: sobe 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hero-title span:nth-child(2) b { animation-delay: 0.14s; }
+.hero-title span:nth-child(3) b { animation-delay: 0.28s; }
+@keyframes sobe { from { transform: translateY(105%); } }
+.hero-subtitle { font-size: 16px; letter-spacing: 1px; font-weight: 400; margin-bottom: 14px; }
+.hero-status { min-height: 26px; margin-bottom: 34px; font-size: 16px; }
+.hero-status::before {
+ content: "";
+ display: inline-block;
+ width: 8px;
+ height: 8px;
+ margin-right: 10px;
+ border-radius: 50%;
+ background: var(--gold);
+}
+.hero-status:empty { visibility: hidden; }
+@media (min-width: 901px) {
+ #hero { background: radial-gradient(ellipse 50% 70% at 74% 55%, #2a2217, var(--bg) 75%); }
+ .hero-overlay { display: none; }
+ .hero-content { padding: 130px 0 60px max(60px, calc(50vw - 540px)); max-width: none; width: 60%; }
+ .hero-media {
+  inset: 132px max(110px, calc(50vw - 540px)) auto auto;
+  height: min(calc(100vh - 190px), 680px);
+  aspect-ratio: 4 / 5;
+  max-width: 38vw;
+  animation: revela 1.2s 0.25s cubic-bezier(0.7, 0, 0.2, 1) both;
+ }
+ .hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 1px solid var(--gold);
+  opacity: 0.7;
+ }
+ .hero-bg { filter: none; }
+ .hero-title { font-size: clamp(50px, 5.7vw, 80px); }
+}
+@keyframes revela { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 -20px -20px 0); } }
+
+.service-price, .stat-num { font-variant-numeric: lining-nums; }
+
+/* Serviços com a foto sempre visível */
+.services-grid { gap: 24px; }
+.service-card { padding: 0 32px 34px; display: flex; flex-direction: column; }
+.service-img {
+ position: relative;
+ inset: auto;
+ margin: 0 -32px 28px;
+ aspect-ratio: 16 / 10;
+ opacity: 1;
+ transition: transform 0.7s;
+}
+.service-img-overlay { background: linear-gradient(transparent 55%, var(--bg3)); }
+.service-card:hover .service-img { transform: scale(1.05); }
+.service-price { margin-top: auto; font-size: 40px; color: var(--gold); }
+.service-arrow {
+ width: auto;
+ height: 48px;
+ justify-content: space-between;
+ padding: 0 18px;
+ border-color: #4a4338;
+ font: 600 14px "Montserrat", sans-serif;
+}
+.service-arrow i { font-style: normal; transition: transform 0.3s; }
+.service-arrow:hover i { transform: translateX(6px); }
+
+/* Sobre e equipe */
+.about-text .divider { margin-bottom: 30px; }
+.about-image { isolation: isolate; }
+.about-image img { height: 580px; object-position: 50% 45%; }
+.about-image::before { opacity: 0.7; }
+.team-card:only-child { width: min(100%, 460px); }
+.team-card:only-child img { height: 540px; object-position: 50% 0; }
+.team-name { display: block; font-size: 30px; }
+.team-info { padding: 60px 28px 26px; }
+
+/* Galeria em cores, com ampliação */
+.gallery-grid { gap: 12px; }
+.gallery-item { aspect-ratio: 3 / 4; }
+.gallery-item:nth-child(n + 4) { aspect-ratio: 4 / 3; }
+.gallery-item button {
+ display: block;
+ width: 100%;
+ height: 100%;
+ padding: 0;
+ border: 0;
+ background: none;
+ cursor: zoom-in;
+}
+.gallery-item button:focus-visible { outline-offset: -4px; }
+.foto { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: rgba(8, 7, 6, 0.96); }
+.foto[open] { display: grid; place-items: center; }
+.foto img { max-width: 92vw; max-height: 84vh; }
+.foto button {
+ position: absolute;
+ z-index: 1;
+ width: 52px;
+ height: 52px;
+ border: 1px solid var(--gold);
+ background: var(--bg);
+ color: var(--white);
+ font-size: 20px;
+ cursor: pointer;
+}
+.foto button:hover { background: var(--gold); color: var(--bg); }
+.foto-fechar { top: 20px; right: 20px; }
+.foto-ant { left: 20px; bottom: 20px; }
+.foto-prox { left: 84px; bottom: 20px; }
+
+/* Contato */
+.contact-link-icon svg { display: block; width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.hours-header-icon svg { display: block; width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.booking-cta .map-placeholder { height: 300px; }
+
+/* Entrada das seções: só esconde quando o JavaScript está ativo */
+.anima .reveal:not([class*="-grid"]), .anima .reveal[class*="-grid"] > * {
+ opacity: 0;
+ transform: translateY(34px);
+}
+.anima .reveal.visivel:not([class*="-grid"]), .anima .reveal[class*="-grid"].visivel > * {
+ opacity: 1;
+ transform: none;
+ transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
+}
+.reveal[class*="-grid"] > :nth-child(3n + 2) { transition-delay: 0.12s !important; }
+.reveal[class*="-grid"] > :nth-child(3n) { transition-delay: 0.24s !important; }
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto; }
+ *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
  #navbar {
@@ -1290,4 +1468,42 @@ footer {
   width: 38px;
   height: 38px;
  }
+}
+
+/* Ajustes dos refinamentos em telas menores */
+@media (max-width: 1100px) and (min-width: 901px) {
+ .nav-links { gap: 20px; }
+ .hero-media { right: 90px; max-width: 34vw; }
+}
+@media (max-width: 900px) {
+ #navbar, #navbar.compacta { height: 76px; }
+ .nav-logo img { width: 104px; }
+ .hamburger { padding: 13px 10px; }
+ .mobile-menu { gap: 22px; }
+ .mobile-menu a { font-size: 17px; letter-spacing: 1.5px; padding: 8px; }
+ .mobile-menu .btn-primary { color: var(--bg); padding: 16px 30px; }
+ #hero { min-height: 100svh; align-items: flex-end; }
+ .hero-overlay { background: linear-gradient(to top, rgba(10, 10, 10, 0.96) 20%, rgba(10, 10, 10, 0.15) 85%); }
+ .hero-bg { object-position: 50% 20%; filter: none; }
+ .hero-content { padding: 100px 24px 44px; }
+ .services-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+ .service-card { padding: 0 24px 28px; }
+ .service-img { margin: 0 -24px 24px; }
+ .about-image img { height: 380px; }
+ .about-stats { flex-wrap: wrap; gap: 26px 40px; }
+}
+@media (max-width: 600px) {
+ .hero-title { font-size: clamp(42px, 13vw, 60px); }
+ .hero-eyebrow { font-size: 12px; }
+ .hero-subtitle { font-size: 14px; }
+ .team-card:only-child img { height: 440px; }
+ .gallery-grid { gap: 8px; }
+ .gallery-item:nth-child(n) { aspect-ratio: 3 / 4; }
+ .hours-slot { padding: 2px 5px; font-size: 12px; }
+ .hours-slots { flex-wrap: nowrap; }
+ .contact-link-label { min-width: 0; }
+ .hero-content { padding-bottom: 84px; }
+ .social-float { right: 14px; bottom: 16px; }
+ .social-float a { width: 50px; height: 50px; }
+ .float-instagram, .social-float .float-booksy { display: none; }
 }

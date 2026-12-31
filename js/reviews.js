@@ -10,7 +10,7 @@ async function loadReviews() {
       <li class="review-card">
         <article itemscope itemtype="https://schema.org/Review">
           <img class="review-avatar" src="${avatar}" alt="Foto de ${name}"
-               width="60" height="60" loading="lazy" />
+               width="60" height="60" loading="lazy" onerror="this.remove()" />
           <span class="review-name" itemprop="author">${name}</span>
           <div class="review-stars" aria-label="Avaliação: ${rating} de 5 estrelas">
             ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}

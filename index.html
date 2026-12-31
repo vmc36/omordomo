@@ -25,7 +25,7 @@
   <meta name="author" content="O Mordomo Barbearia" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.webp" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
   <link rel="canonical" href="https://omordomo.vercel.app/" />
 
   <meta property="og:type" content="business.business" />
@@ -33,7 +33,7 @@
   <meta property="og:title" content="O Mordomo Barbearia | Jaboatão dos Guararapes – PE" />
   <meta property="og:description"
     content="Barbearia premium em Jaboatão dos Guararapes. Cortes masculinos, barba completa e combo. Agende pelo Booksy." />
-  <meta property="og:image" content="https://images/barbeiro-corte-maquina.webp" />
+  <meta property="og:image" content="https://omordomo.vercel.app/images/compartilhar.jpg" />
   <meta property="og:url" content="https://omordomo.vercel.app/" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="business:contact_data:locality" content="Jaboatão dos Guararapes" />
@@ -44,7 +44,7 @@
   <meta name="twitter:title" content="O Mordomo Barbearia | Jaboatão dos Guararapes" />
   <meta name="twitter:description"
     content="Barbearia premium em Jaboatão dos Guararapes. Cortes masculinos e barba completa. Agende pelo Booksy." />
-  <meta name="twitter:image" content="https://omordomobarbearia.com.br/images/barbeiro-corte-maquina.webp" />
+  <meta name="twitter:image" content="https://omordomo.vercel.app/images/compartilhar.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,12 +59,10 @@
   </noscript>
   <link rel="stylesheet" href="css/style.css" />
 
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"HairSalon","name":"O Mordomo Barbearia","description":"Barbearia premium em Jaboatão dos Guararapes com cortes masculinos, barba completa e combo com navalha.","url":"https://omordomobarbearia.com.br","telephone":"+5500000000000","image":"https://omordomobarbearia.com.br/images/barbeiro-corte-maquina.jpeg","priceRange":"R$35–R$70","currenciesAccepted":"BRL","paymentAccepted":"Cash, Credit Card, PIX","address":{"@type":"PostalAddress","streetAddress":"Rua Exemplo, 123","addressLocality":"Jaboatão dos Guararapes","addressRegion":"PE","postalCode":"54000-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-8.186174,"longitude":-34.926457},"hasMap":"https://www.google.com/maps/place/O+Mordomo+Barbearia/@-8.1859348,-34.9265064,17z","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"14:00"}],"sameAs":["https://www.instagram.com/omordomobarbearia","https://booksy.com/pt-br/253711_o-mordomo-barbearia_barbearias_634596_jaboatao-dos-guararapes"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","bestRating":"5","reviewCount":"3"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Serviços de Barbearia","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Corte Masculino","description":"Corte clássico ou moderno, feito com precisão e atenção aos detalhes do seu estilo."},"price":"45.00","priceCurrency":"BRL"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Barba Completa","description":"Modelagem e hidratação com toalha quente para um acabamento impecável e relaxante."},"price":"35.00","priceCurrency":"BRL"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"O Combo — Corte + Barba","description":"Corte e barba completa. A experiência completa do verdadeiro cavalheiro moderno."},"price":"70.00","priceCurrency":"BRL"}]}}
-  </script>
   <script src="js/config.js" defer></script>
   <script src="js/services.js" defer></script>
   <script src="js/reviews.js" defer></script>
+  <script src="js/seo.js" defer></script>
 </head>
 
 <body>
@@ -101,6 +99,7 @@
     <a href="#galeria" onclick="closeMobile()">Galeria</a>
     <a href="#avaliacoes" onclick="closeMobile()">Avaliações</a>
     <a href="#contato" onclick="closeMobile()">Contato</a>
+    <a href="https://booksy.com/pt-br/253711_o-mordomo-barbearia_barbearias_634596_jaboatao-dos-guararapes" target="_blank" rel="noopener noreferrer" class="btn-primary">Agendar Horário</a>
   </nav>
 
   <header>
@@ -139,7 +138,8 @@
               d="M19 4H5a3 3 0 00-3 3v10a3 3 0 003 3h14a3 3 0 003-3V7a3 3 0 00-3-3zm1 13a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h14a1 1 0 011 1v10zM7 10h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zM7 14h2v2H7zm4 0h2v2h-2z" />
           </svg>
         </a>
-      </div>
+        <a href="https://booksy.com/pt-br/253711_o-mordomo-barbearia_barbearias_634596_jaboatao-dos-guararapes" target="_blank" rel="noopener noreferrer" class="nav-book">Agendar</a>
+        </div>
       <button class="hamburger" id="hamburger" aria-label="Abrir menu de navegação" aria-expanded="false"
         aria-controls="mobileMenu">
         <span></span><span></span><span></span>
@@ -150,12 +150,16 @@
   <main>
 
     <section id="hero" aria-label="Destaque — O Mordomo Barbearia">
-      <video class="hero-bg" src="video/homevideo.mp4" autoplay muted loop playsinline preload="none"></video>
+      <div class="hero-media">
+        <video class="hero-bg" src="video/homevideo.mp4" poster="images/hero-poster.jpg" autoplay muted loop playsinline
+          preload="metadata" aria-hidden="true"></video>
+      </div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <p class="hero-eyebrow">O Mordomo Barbearia — Servindo Você Desde 2023</p>
-        <h1 class="hero-title">CORTE.<br />ESTILO.<br />CONFIANÇA.</h1>
+        <h1 class="hero-title"><span><b>CORTE.</b></span><span><b>ESTILO.</b></span><span><b>CONFIANÇA.</b></span></h1>
         <p class="hero-subtitle">A Arte do Estilo Masculino Perto de Você.</p>
+        <p class="hero-status" id="hero-status"></p>
         <div class="hero-buttons">
           <a href="https://booksy.com/pt-br/253711_o-mordomo-barbearia_barbearias_634596_jaboatao-dos-guararapes"
             target="_blank" rel="noopener noreferrer" class="btn-primary">Agendar Horário</a>
@@ -166,22 +170,21 @@
 
     <section id="servicos" aria-labelledby="servicos-titulo">
       <div class="container">
-        <header class="services-header">
+        <header class="services-header reveal">
           <p class="section-label">Nossos Serviços</p>
           <h2 id="servicos-titulo" class="section-title">Essenciais no Cuidado Masculino</h2>
         </header>
-        <ul class="services-grid" role="list"></ul>
+        <ul class="services-grid reveal" role="list"></ul>
       </div>
     </section>
 
     <section id="sobre" aria-labelledby="sobre-titulo">
       <div class="container">
         <div class="about-inner">
-          <div class="about-text">
+          <div class="about-text reveal">
             <p class="section-label">Sobre Nós</p>
             <h2 id="sobre-titulo" class="section-title">Mais do que um corte de cabelo</h2>
             <div class="divider"></div>
-            <br /><br />
             <p class="about-body">
               Criamos este espaço para muito mais do que cuidar da aparência. É um lugar onde o tempo desacelera. Sem
               pressa, sem barulho — apenas a música certa, artesanato especializado e a atmosfera de um barbeiro
@@ -192,19 +195,19 @@
             <dl class="about-stats">
               <div class="stat-item">
                 <dt class="stat-label">Clientes Atendidos</dt>
-                <dd class="stat-num">+8000</dd>
+                <dd class="stat-num">+<span data-conta="8000">8000</span></dd>
               </div>
               <div class="stat-item">
                 <dt class="stat-label">de Experiência</dt>
-                <dd class="stat-num">8 Anos</dd>
+                <dd class="stat-num"><span data-conta="8">8</span> Anos</dd>
               </div>
               <div class="stat-item">
                 <dt class="stat-label">Tempo Médio</dt>
-                <dd class="stat-num">45 Min</dd>
+                <dd class="stat-num"><span data-conta="45">45</span> Min</dd>
               </div>
             </dl>
           </div>
-          <figure class="about-image">
+          <figure class="about-image reveal">
             <img src="images/hero-barbearia.webp"
               alt="Barbeiro da O Mordomo Barbearia realizando corte masculino com máquina" width="800" height="600"
               loading="lazy" />
@@ -215,11 +218,11 @@
 
     <section id="equipe" aria-labelledby="equipe-titulo">
       <div class="container">
-        <header class="team-header">
+        <header class="team-header reveal">
           <p class="section-label">Conheça a Equipe</p>
           <h2 id="equipe-titulo" class="section-title">Seu estilo em boas mãos</h2>
         </header>
-        <ul class="team-grid" role="list">
+        <ul class="team-grid reveal" role="list">
           <li class="team-card">
             <figure>
               <img src="images/cesar2.webp" alt="César — Fundador & Master Barber da O Mordomo Barbearia" width="600"
@@ -240,52 +243,40 @@
 
     <section id="galeria" aria-labelledby="galeria-titulo">
       <div class="container">
-        <header class="gallery-header">
+        <header class="gallery-header reveal">
           <p class="section-label">Nosso Trabalho</p>
           <h2 id="galeria-titulo" class="section-title">Exemplos de estilo impecável</h2>
         </header>
-        <ul class="gallery-grid" role="list">
+        <ul class="gallery-grid reveal" role="list">
           <li class="gallery-item">
-            <figure>
-              <img src="images/barbeiro-corte-maquina.webp"
-                alt="Barbeiro realizando corte masculino com máquina na O Mordomo Barbearia" width="800" height="800"
-                loading="lazy" />
-            </figure>
+            <button type="button" aria-label="Ampliar foto">
+              <img src="images/corte-masculino-resultado.webp" alt="Resultado de corte masculino fade com franja — O Mordomo Barbearia" width="1200" height="1690" loading="lazy" />
+            </button>
           </li>
           <li class="gallery-item">
-            <figure>
-              <img src="images/barbeiro-concentrado.webp"
-                alt="Barbeiro concentrado ajustando máquina de corte na O Mordomo Barbearia" width="800" height="800"
-                loading="lazy" />
-            </figure>
+            <button type="button" aria-label="Ampliar foto">
+              <img src="images/corte-masculino-cacheado.webp" alt="Corte masculino cacheado com degradê lateral — O Mordomo Barbearia" width="1200" height="1600" loading="lazy" />
+            </button>
           </li>
           <li class="gallery-item">
-            <figure>
-              <img src="images/barbeiro-navalha-barba.webp"
-                alt="Barbeiro fazendo barba com navalha em cliente na O Mordomo Barbearia" width="800" height="800"
-                loading="lazy" />
-            </figure>
+            <button type="button" aria-label="Ampliar foto">
+              <img src="images/corte-masculino-flat-top.webp" alt="Corte masculino flat top com degradê — O Mordomo Barbearia" width="1200" height="1600" loading="lazy" />
+            </button>
           </li>
           <li class="gallery-item">
-            <figure>
-              <img src="images/corte-masculino-resultado.webp"
-                alt="Resultado de corte masculino fade com franja — O Mordomo Barbearia" width="600" height="800"
-                loading="lazy" />
-            </figure>
+            <button type="button" aria-label="Ampliar foto">
+              <img src="images/barbeiro-corte-maquina.webp" alt="Barbeiro realizando corte masculino com máquina na O Mordomo Barbearia" width="1166" height="655" loading="lazy" />
+            </button>
           </li>
           <li class="gallery-item">
-            <figure>
-              <img src="images/corte-masculino-cacheado.webp"
-                alt="Corte masculino cacheado com degradê lateral — O Mordomo Barbearia" width="756" height="1008"
-                loading="lazy" />
-            </figure>
+            <button type="button" aria-label="Ampliar foto">
+              <img src="images/barbeiro-concentrado.webp" alt="Barbeiro concentrado ajustando máquina de corte na O Mordomo Barbearia" width="1170" height="658" loading="lazy" />
+            </button>
           </li>
           <li class="gallery-item">
-            <figure>
-              <img src="images/corte-masculino-flat-top.webp"
-                alt="Corte masculino flat top com degradê — O Mordomo Barbearia" width="756" height="1008"
-                loading="lazy" />
-            </figure>
+            <button type="button" aria-label="Ampliar foto">
+              <img src="images/barbeiro-navalha-barba.webp" alt="Barbeiro fazendo barba com navalha em cliente na O Mordomo Barbearia" width="1166" height="655" loading="lazy" />
+            </button>
           </li>
         </ul>
         <div class="gallery-cta">
@@ -299,11 +290,11 @@
 
     <section id="avaliacoes" aria-labelledby="avaliacoes-titulo">
       <div class="container">
-        <header class="reviews-header">
+        <header class="reviews-header reveal">
           <p class="section-label">Avaliações</p>
           <h2 id="avaliacoes-titulo" class="section-title">O que nossos clientes dizem</h2>
         </header>
-        <ul class="reviews-grid" role="list"></ul>
+        <ul class="reviews-grid reveal" role="list"></ul>
       </div>
     </section>
 
@@ -311,13 +302,13 @@
       <div class="container">
         <div class="contact-inner">
 
-          <div class="contact-info">
+          <div class="contact-info reveal">
             <p class="section-label">Localização</p>
             <h2 id="contato-titulo" class="section-title">Contatos</h2>
             <address class="contact-items">
               <div class="contact-item">
-                <a href="https://maps.google.com/?q=-8.1861740,-34.9286570" class="contact-link" target="_blank" rel="noopener noreferrer">
-                  <span class="contact-link-icon" aria-hidden="true">📍</span>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=O+Mordomo+Barbearia,+Rua+Aracatu,+455,+Jardim+Piedade,+Jaboat%C3%A3o+dos+Guararapes+-+PE" id="contact-map" class="contact-link" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span>
                   <span class="contact-link-label">Endereço</span>
                   <span id="contact-address" class="contact-link-value"></span>
                 </a>
@@ -327,14 +318,14 @@
               </div>
               <div class="contact-item">
                 <a id="contact-phone" href="https://wa.me/" class="contact-link" target="_blank" rel="noopener noreferrer">
-                  <span class="contact-link-icon" aria-hidden="true">📞</span>
+                  <span class="contact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2.500 1.500a12 12 0 005.500 5.500L15 13.500l5 1.500v4a1 1 0 01-1 1A15 15 0 014 5a1 1 0 011-1z"/></svg></span>
                   <span class="contact-link-label">WhatsApp</span>
                   <span class="contact-link-value"></span>
                 </a>
               </div>
               <div class="contact-item">
                 <a href="https://www.instagram.com/omordomobarbearia" class="contact-link" target="_blank" rel="noopener noreferrer">
-                  <span class="contact-link-icon" aria-hidden="true">📷</span>
+                  <span class="contact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.600" cy="7.400" r=".6"/></svg></span>
                   <span class="contact-link-label">Instagram</span>
                   <span class="contact-link-value">@omordomobarbearia</span>
                 </a>
@@ -342,7 +333,7 @@
             </address>
           </div>
 
-          <div class="booking-cta">
+          <div class="booking-cta reveal">
             <p class="section-label">Agendamento</p>
             <h2 class="section-title">Agende pelo Booksy</h2>
             <p class="booking-cta-desc">Escolha o serviço, o profissional e o horário que preferir diretamente pela
@@ -407,6 +398,13 @@
       </a>
     </nav>
   </footer>
+
+  <dialog class="foto" id="foto" aria-label="Foto ampliada">
+    <button type="button" class="foto-fechar" aria-label="Fechar">&#x2715;</button>
+    <button type="button" class="foto-ant" aria-label="Foto anterior">&#x2190;</button>
+    <img src="images/corte-masculino-resultado.webp" alt="" />
+    <button type="button" class="foto-prox" aria-label="Próxima foto">&#x2192;</button>
+  </dialog>
 
   <script src="js/main.js"></script>
 </body>
