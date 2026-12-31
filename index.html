@@ -106,8 +106,7 @@
     <nav id="navbar" aria-label="Navegação principal">
       <div class="nav-logo">
         <a href="#hero" aria-label="Ir para o topo — O Mordomo Barbearia">
-          <img src="images/logo-new.png" alt="O Mordomo Barbearia" width="200" height="100" fetchpriority="high"
-            loading="eager" />
+          <img src="images/logo-new.webp" alt="O Mordomo Barbearia" width="320" height="320" />
         </a>
       </div>
       <ul class="nav-links" role="list">
@@ -151,15 +150,14 @@
 
     <section id="hero" aria-label="Destaque — O Mordomo Barbearia">
       <div class="hero-media">
-        <video class="hero-bg" src="video/homevideo.mp4" poster="images/hero-poster.jpg" autoplay muted loop playsinline
-          preload="metadata" aria-hidden="true"></video>
+        <img class="hero-bg" src="images/hero-fundo.webp" srcset="images/hero-fundo-700.webp 700w, images/hero-fundo.webp 1200w" sizes="100vw"
+          width="1200" height="1600" alt="" />
       </div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <p class="hero-eyebrow">O Mordomo Barbearia — Servindo Você Desde 2023</p>
+        <img class="hero-logo" src="images/logo-grande.webp" alt="O Mordomo Barbearia — desde 2023" width="800" height="494" fetchpriority="high" />
         <h1 class="hero-title"><span><b>CORTE.</b></span><span><b>ESTILO.</b></span><span><b>CONFIANÇA.</b></span></h1>
         <p class="hero-subtitle">A Arte do Estilo Masculino Perto de Você.</p>
-        <p class="hero-status" id="hero-status"></p>
         <div class="hero-buttons">
           <a href="https://booksy.com/pt-br/253711_o-mordomo-barbearia_barbearias_634596_jaboatao-dos-guararapes"
             target="_blank" rel="noopener noreferrer" class="btn-primary">Agendar Horário</a>
@@ -208,8 +206,8 @@
             </dl>
           </div>
           <figure class="about-image reveal">
-            <img src="images/hero-barbearia.webp"
-              alt="Barbeiro da O Mordomo Barbearia realizando corte masculino com máquina" width="800" height="600"
+            <img src="images/hero-barbearia.webp" srcset="images/hero-barbearia-800.webp 800w, images/hero-barbearia.webp 1200w" sizes="(max-width: 900px) 100vw, 480px"
+              alt="Barbeiro da O Mordomo Barbearia realizando corte masculino com máquina" width="1200" height="1600"
               loading="lazy" />
           </figure>
         </div>
@@ -241,6 +239,33 @@
       </div>
     </section>
 
+    <section id="videos" aria-labelledby="videos-titulo">
+      <div class="container videos-inner">
+        <div class="videos-texto reveal">
+          <p class="section-label">Na Cadeira</p>
+          <h2 id="videos-titulo" class="section-title">Servir é a nossa maior alegria</h2>
+          <p class="videos-frase">Acreditamos que quando fazemos o nosso trabalho de todo o coração, o resultado vai muito além da tesoura e da máquina — é sobre ver o sorriso no rosto de cada cliente.</p>
+          <a href="https://www.instagram.com/omordomobarbearia" target="_blank" rel="noopener noreferrer" class="btn-outline">Ver mais vídeos no Instagram</a>
+        </div>
+        <figure class="vd reveal">
+          <video poster="images/video-corte.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="César finalizando um corte na tesoura">
+            <source src="video/corte-av1.mp4" type='video/mp4; codecs="av01.0.04M.10"' />
+            <source src="video/corte.mp4" type="video/mp4" />
+          </video>
+          <button type="button" aria-label="Pausar ou tocar o vídeo do corte"></button>
+          <figcaption>Corte na tesoura</figcaption>
+        </figure>
+        <figure class="vd reveal">
+          <video poster="images/video-barba.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Barba grisalha recém-aparada">
+            <source src="video/barba-av1.mp4" type='video/mp4; codecs="av01.0.04M.10"' />
+            <source src="video/barba.mp4" type="video/mp4" />
+          </video>
+          <button type="button" aria-label="Pausar ou tocar o vídeo da barba"></button>
+          <figcaption>Barba de respeito</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="galeria" aria-labelledby="galeria-titulo">
       <div class="container">
         <header class="gallery-header reveal">
@@ -250,32 +275,32 @@
         <ul class="gallery-grid reveal" role="list">
           <li class="gallery-item">
             <button type="button" aria-label="Ampliar foto">
-              <img src="images/corte-masculino-resultado.webp" alt="Resultado de corte masculino fade com franja — O Mordomo Barbearia" width="1200" height="1690" loading="lazy" />
+              <img src="images/corte-masculino-resultado.webp" srcset="images/corte-masculino-resultado-800.webp 800w, images/corte-masculino-resultado.webp 1200w" sizes="(max-width: 600px) 300px, 420px" alt="Resultado de corte masculino fade com franja — O Mordomo Barbearia" width="1200" height="1690" loading="lazy" />
             </button>
           </li>
           <li class="gallery-item">
             <button type="button" aria-label="Ampliar foto">
-              <img src="images/corte-masculino-cacheado.webp" alt="Corte masculino cacheado com degradê lateral — O Mordomo Barbearia" width="1200" height="1600" loading="lazy" />
+              <img src="images/corte-masculino-cacheado.webp" srcset="images/corte-masculino-cacheado-800.webp 800w, images/corte-masculino-cacheado.webp 1200w" sizes="(max-width: 600px) 300px, 420px" alt="Corte masculino cacheado com degradê lateral — O Mordomo Barbearia" width="1200" height="1600" loading="lazy" />
             </button>
           </li>
           <li class="gallery-item">
             <button type="button" aria-label="Ampliar foto">
-              <img src="images/corte-masculino-flat-top.webp" alt="Corte masculino flat top com degradê — O Mordomo Barbearia" width="1200" height="1600" loading="lazy" />
+              <img src="images/corte-masculino-flat-top.webp" srcset="images/corte-masculino-flat-top-800.webp 800w, images/corte-masculino-flat-top.webp 1200w" sizes="(max-width: 600px) 300px, 420px" alt="Corte masculino flat top com degradê — O Mordomo Barbearia" width="1200" height="1600" loading="lazy" />
             </button>
           </li>
           <li class="gallery-item">
             <button type="button" aria-label="Ampliar foto">
-              <img src="images/barbeiro-corte-maquina.webp" alt="Barbeiro realizando corte masculino com máquina na O Mordomo Barbearia" width="1166" height="655" loading="lazy" />
+              <img src="images/barbeiro-corte-maquina.webp" srcset="images/barbeiro-corte-maquina-800.webp 800w, images/barbeiro-corte-maquina.webp 1166w" sizes="(max-width: 600px) 300px, 740px" alt="Barbeiro realizando corte masculino com máquina na O Mordomo Barbearia" width="1166" height="655" loading="lazy" />
             </button>
           </li>
           <li class="gallery-item">
             <button type="button" aria-label="Ampliar foto">
-              <img src="images/barbeiro-concentrado.webp" alt="Barbeiro concentrado ajustando máquina de corte na O Mordomo Barbearia" width="1170" height="658" loading="lazy" />
+              <img src="images/barbeiro-concentrado.webp" srcset="images/barbeiro-concentrado-800.webp 800w, images/barbeiro-concentrado.webp 1170w" sizes="(max-width: 600px) 300px, 740px" alt="Barbeiro concentrado ajustando máquina de corte na O Mordomo Barbearia" width="1170" height="658" loading="lazy" />
             </button>
           </li>
           <li class="gallery-item">
             <button type="button" aria-label="Ampliar foto">
-              <img src="images/barbeiro-navalha-barba.webp" alt="Barbeiro fazendo barba com navalha em cliente na O Mordomo Barbearia" width="1166" height="655" loading="lazy" />
+              <img src="images/barbeiro-navalha-barba.webp" srcset="images/barbeiro-navalha-barba-800.webp 800w, images/barbeiro-navalha-barba.webp 1166w" sizes="(max-width: 600px) 300px, 740px" alt="Barbeiro fazendo barba com navalha em cliente na O Mordomo Barbearia" width="1166" height="655" loading="lazy" />
             </button>
           </li>
         </ul>
@@ -402,7 +427,7 @@
   <dialog class="foto" id="foto" aria-label="Foto ampliada">
     <button type="button" class="foto-fechar" aria-label="Fechar">&#x2715;</button>
     <button type="button" class="foto-ant" aria-label="Foto anterior">&#x2190;</button>
-    <img src="images/corte-masculino-resultado.webp" alt="" />
+    <img src="images/corte-masculino-resultado-800.webp" alt="" loading="lazy" />
     <button type="button" class="foto-prox" aria-label="Próxima foto">&#x2192;</button>
   </dialog>
 

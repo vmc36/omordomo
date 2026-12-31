@@ -4,39 +4,10 @@ const horaRecife = () => new Date(new Date().toLocaleString('en-US', { timeZone:
 // "09:00 – 12:30" → ['09:00', '12:30']; "Fechado" é ignorado
 const turnosDoDia = ({ periods }) => periods.filter(p => /\d/.test(p)).map(p => p.split(/\s*[–-]\s*/));
 
-// Data fechada (closed_dates): "25/12" vale todo ano; "31/12/2026" vale só naquele dia
-function dataFechada(fechadas, dia) {
-  const dm = `${String(dia.getDate()).padStart(2, '0')}/${String(dia.getMonth() + 1).padStart(2, '0')}`;
-  return fechadas.find(({ date }) => date === dm || date === `${dm}/${dia.getFullYear()}`);
-}
-
-// Situação no momento, a partir dos horários do config.json (segunda a domingo) e das datas fechadas
-function situacaoAgora(hours, agora, fechadas = []) {
-  const t = agora.getHours() * 60 + agora.getMinutes();
-  const min = h => { const [a, b] = h.split(':'); return a * 60 + Number(b); };
-  const feriado = dataFechada(fechadas, agora);
-  if (!feriado) {
-    for (const [abre, fecha] of turnosDoDia(hours[(agora.getDay() + 6) % 7])) {
-      if (t < min(abre)) return `Abre hoje às ${abre}`;
-      if (t < min(fecha)) return `Aberto agora, até ${fecha}`;
-    }
-  }
-  const inicio = feriado ? `Fechado hoje (${feriado.name}).` : 'Fechado agora.';
-  for (let k = 1; k <= 30; k++) {
-    const dia = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + k);
-    const horario = hours[(dia.getDay() + 6) % 7];
-    const [turno] = turnosDoDia(horario);
-    if (!turno || dataFechada(fechadas, dia)) continue;
-    const quando = k === 1 ? 'amanhã' : k < 7 ? horario.days.toLowerCase() : `dia ${dia.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`;
-    return `${inicio} Abre ${quando} às ${turno[0]}`;
-  }
-  return inicio;
-}
-
 async function loadConfig() {
   try {
     const res = await fetch('data/config.json');
-    const { whatsapp, address, hours, closed_dates: fechadas = [] } = await res.json();
+    const { whatsapp, address, hours } = await res.json();
 
     // Atualiza todos os links de WhatsApp da página
     document.querySelectorAll('a[href*="wa.me"]').forEach(el => {
@@ -67,9 +38,8 @@ async function loadConfig() {
       hoursContainer.innerHTML = header + hours
         .map((h, i) => {
           const isToday = i === todayIndex;
-          const periods = isToday && dataFechada(fechadas, horaRecife()) ? ['Fechado hoje'] : h.periods;
-          const isClosed = periods.length === 1 && periods[0].toLowerCase().startsWith('fechado');
-          const slots = periods
+          const isClosed = h.periods.length === 1 && h.periods[0].toLowerCase().startsWith('fechado');
+          const slots = h.periods
             .map(p => `<span class="hours-slot${isClosed ? ' hours-slot--closed' : ''}">${p}</span>`)
             .join('');
           return `<div class="hours-row${isToday ? ' hours-row--today' : ''}">
@@ -78,13 +48,6 @@ async function loadConfig() {
           </div>`;
         })
         .join('');
-    }
-
-    const statusEl = document.getElementById('hero-status');
-    if (statusEl) {
-      const atualizar = () => { statusEl.textContent = situacaoAgora(hours, horaRecife(), fechadas); };
-      atualizar();
-      setInterval(atualizar, 60000);
     }
   } catch (err) {
     console.error('Erro ao carregar config.json:', err);

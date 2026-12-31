@@ -6,21 +6,21 @@
    "name": "Corte Masculino",
    "description": "Corte clássico ou moderno, feito com precisão e atenção aos detalhes do seu estilo.",
    "price": 40,
-   "image": "images/barbeiro-corte-maquina.webp"
+   "image": "images/barbeiro-corte-maquina-800.webp"
   },
   {
    "icon": "🪒",
    "name": "Barba Completa",
    "description": "Modelagem e hidratação com toalha quente para um acabamento impecável e relaxante.",
    "price": 40,
-   "image": "images/barbeiro-navalha-barba.webp"
+   "image": "images/barbeiro-navalha-barba-800.webp"
   },
   {
    "icon": "✂️ 🪒",
    "name": "O Combo",
    "description": "Corte + Barba completa. A experiência completa do verdadeiro cavalheiro moderno.",
    "price": 70,
-   "image": "images/barbeiro-concentrado.webp"
+   "image": "images/barbeiro-concentrado-800.webp"
   }
  ]
 }

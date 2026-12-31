@@ -48,7 +48,23 @@ if (!semMovimento && 'IntersectionObserver' in window) {
   }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.reveal').forEach(el => observador.observe(el));
 }
-if (semMovimento) document.querySelector('.hero-bg').pause();
+
+// ── Vídeos: só baixam e tocam quando aparecem na tela; o botão pausa
+const semVideoAutomatico = semMovimento || navigator.connection?.saveData;
+const videosNaTela = new IntersectionObserver(entradas => entradas.forEach(({ isIntersecting, target }) => {
+  if (!isIntersecting) target.pause();
+  else if (!semVideoAutomatico && !target.dataset.parado) target.play().catch(() => {});
+}), { threshold: 0.3 });
+document.querySelectorAll('.vd').forEach(quadro => {
+  const video = quadro.querySelector('video');
+  const marcar = () => quadro.classList.toggle('tocando', !video.paused);
+  video.addEventListener('play', marcar);
+  video.addEventListener('pause', marcar);
+  videosNaTela.observe(video);
+  quadro.querySelector('button').addEventListener('click', () => {
+    if (video.paused) { delete video.dataset.parado; video.play(); } else { video.dataset.parado = 1; video.pause(); }
+  });
+});
 
 // ── Ampliação das fotos da galeria
 const foto = document.getElementById('foto');

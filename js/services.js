@@ -8,7 +8,7 @@ async function loadServices() {
 
     grid.innerHTML = services.map(({ name, description, price, image }) => `
       <li class="service-card">
-        ${image ? `<div class="service-img" style="background-image:url('${image}')" aria-hidden="true"><div class="service-img-overlay"></div></div>` : ''}
+        ${image ? `<div class="service-img" aria-hidden="true"><img src="${image}" alt="" width="800" height="450" loading="lazy" /></div>` : ''}
         <h3 class="service-name">${name}</h3>
         <p class="service-desc">${description}</p>
         <data class="service-price" value="${price}">R$ ${price}</data>
