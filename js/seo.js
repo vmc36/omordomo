@@ -38,8 +38,12 @@ async function loadSchema() {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Serviços de Barbearia',
-        itemListElement: services.map(({ name, description, price }) => ({
-          '@type': 'Offer', itemOffered: { '@type': 'Service', name, description }, price: price.toFixed(2), priceCurrency: 'BRL',
+        itemListElement: services.map(({ name, description, price, price_from }) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name, ...(description && { description }) },
+          ...(price_from
+            ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price.toFixed(2), priceCurrency: 'BRL' } }
+            : { price: price.toFixed(2), priceCurrency: 'BRL' }),
         })),
       },
     });
