@@ -65,28 +65,3 @@ document.querySelectorAll('.vd').forEach(quadro => {
     if (video.paused) { delete video.dataset.parado; video.play(); } else { video.dataset.parado = 1; video.pause(); }
   });
 });
-
-// ── Ampliação das fotos da galeria
-const foto = document.getElementById('foto');
-const fotoImg = foto.querySelector('img');
-const fotos = [...document.querySelectorAll('.gallery-item img')];
-let atual = 0;
-
-function mostrarFoto(i) {
-  atual = (i + fotos.length) % fotos.length;
-  fotoImg.src = fotos[atual].src;
-  fotoImg.alt = fotos[atual].alt;
-}
-
-fotos.forEach((img, i) => img.closest('button').addEventListener('click', () => {
-  mostrarFoto(i);
-  foto.showModal();
-}));
-foto.querySelector('.foto-ant').addEventListener('click', () => mostrarFoto(atual - 1));
-foto.querySelector('.foto-prox').addEventListener('click', () => mostrarFoto(atual + 1));
-foto.querySelector('.foto-fechar').addEventListener('click', () => foto.close());
-foto.addEventListener('click', e => { if (e.target === foto) foto.close(); });
-foto.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft') mostrarFoto(atual - 1);
-  if (e.key === 'ArrowRight') mostrarFoto(atual + 1);
-});
