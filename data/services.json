@@ -2,25 +2,62 @@
  "booksy_url": "https://booksy.com/pt-br/253711_o-mordomo-barbearia_barbearias_634596_jaboatao-dos-guararapes",
  "services": [
   {
-   "icon": "✂️",
    "name": "Corte Masculino",
    "description": "Corte clássico ou moderno, feito com precisão e atenção aos detalhes do seu estilo.",
-   "price": 40,
-   "image": "images/barbeiro-corte-maquina-800.webp"
+   "price": 45,
+   "image": "images/barbeiro-corte-maquina-800.webp",
+   "duration": "50 min"
   },
   {
-   "icon": "🪒",
    "name": "Barba Completa",
    "description": "Modelagem e hidratação com toalha quente para um acabamento impecável e relaxante.",
-   "price": 40,
-   "image": "images/barbeiro-navalha-barba-800.webp"
+   "price": 45,
+   "image": "images/barbeiro-navalha-barba-800.webp",
+   "duration": "40 min"
   },
   {
-   "icon": "✂️ 🪒",
    "name": "O Combo",
    "description": "Corte + Barba completa. A experiência completa do verdadeiro cavalheiro moderno.",
-   "price": 70,
-   "image": "images/barbeiro-concentrado-800.webp"
+   "price": 80,
+   "image": "images/barbeiro-concentrado-800.webp",
+   "duration": "1h30"
+  },
+  {
+   "name": "Pezinho",
+   "description": "",
+   "price": 15,
+   "duration": "10 min"
+  },
+  {
+   "name": "Sobrancelha",
+   "description": "",
+   "price": 15,
+   "duration": "10 min"
+  },
+  {
+   "name": "Hidratação Capilar",
+   "description": "",
+   "price": 30,
+   "duration": "30 min"
+  },
+  {
+   "name": "Máscara Black",
+   "description": "Esfoliação facial e toalha quente para abrir os poros, seguidas da aplicação da máscara.",
+   "price": 20,
+   "duration": "20 min"
+  },
+  {
+   "name": "Progressiva",
+   "description": "",
+   "price": 130,
+   "duration": "1h50"
+  },
+  {
+   "name": "Luzes ou Platinado",
+   "description": "Descoloração global.",
+   "price": 130,
+   "price_from": true,
+   "duration": "1h30"
   }
  ]
 }
