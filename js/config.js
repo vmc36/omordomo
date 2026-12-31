@@ -4,23 +4,6 @@ const horaRecife = () => new Date(new Date().toLocaleString('en-US', { timeZone:
 // "09:00 – 12:30" → ['09:00', '12:30']; "Fechado" é ignorado
 const turnosDoDia = ({ periods }) => periods.filter(p => /\d/.test(p)).map(p => p.split(/\s*[–-]\s*/));
 
-// Situação no momento, a partir dos horários do config.json (segunda a domingo)
-function situacaoAgora(hours, agora) {
-  const hoje = (agora.getDay() + 6) % 7;
-  const t = agora.getHours() * 60 + agora.getMinutes();
-  const min = h => { const [a, b] = h.split(':'); return a * 60 + Number(b); };
-  for (const [abre, fecha] of turnosDoDia(hours[hoje])) {
-    if (t < min(abre)) return `Abre hoje às ${abre}`;
-    if (t < min(fecha)) return `Aberto agora, até ${fecha}`;
-  }
-  for (let k = 1; k <= 7; k++) {
-    const dia = hours[(hoje + k) % 7];
-    const [turno] = turnosDoDia(dia);
-    if (turno) return `Fechado agora. Abre ${k === 1 ? 'amanhã' : dia.days.toLowerCase()} às ${turno[0]}`;
-  }
-  return '';
-}
-
 async function loadConfig() {
   try {
     const res = await fetch('data/config.json');
@@ -55,7 +38,7 @@ async function loadConfig() {
       hoursContainer.innerHTML = header + hours
         .map((h, i) => {
           const isToday = i === todayIndex;
-          const isClosed = h.periods.length === 1 && h.periods[0].toLowerCase() === 'fechado';
+          const isClosed = h.periods.length === 1 && h.periods[0].toLowerCase().startsWith('fechado');
           const slots = h.periods
             .map(p => `<span class="hours-slot${isClosed ? ' hours-slot--closed' : ''}">${p}</span>`)
             .join('');
@@ -65,13 +48,6 @@ async function loadConfig() {
           </div>`;
         })
         .join('');
-    }
-
-    const statusEl = document.getElementById('hero-status');
-    if (statusEl) {
-      const atualizar = () => { statusEl.textContent = situacaoAgora(hours, horaRecife()); };
-      atualizar();
-      setInterval(atualizar, 60000);
     }
   } catch (err) {
     console.error('Erro ao carregar config.json:', err);
