@@ -18,10 +18,59 @@ function closeMobile() {
   hamburger.setAttribute('aria-expanded', 'false');
 }
 
-// ── Navbar scroll effect
+// ── Barra encolhe ao rolar
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.style.background = window.scrollY > 60
-    ? 'rgba(10,10,10,0.97)'
-    : 'rgba(10,10,10,0.85)';
-}, { passive: true });
+const ajustarBarra = () => navbar.classList.toggle('compacta', window.scrollY > 60);
+window.addEventListener('scroll', ajustarBarra, { passive: true });
+ajustarBarra();
+
+// ── Animações de entrada e contagem dos números
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function contar(el) {
+  const total = Number(el.dataset.conta);
+  const inicio = performance.now();
+  const passo = agora => {
+    const t = Math.min(1, (agora - inicio) / 1400);
+    el.textContent = Math.round(total * (1 - (1 - t) ** 3));
+    if (t < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+
+if (!semMovimento && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('anima');
+  const observador = new IntersectionObserver(entradas => entradas.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    observador.unobserve(target);
+    target.classList.add('visivel');
+    target.querySelectorAll('[data-conta]').forEach(contar);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observador.observe(el));
+}
+if (semMovimento) document.querySelector('.hero-bg').pause();
+
+// ── Ampliação das fotos da galeria
+const foto = document.getElementById('foto');
+const fotoImg = foto.querySelector('img');
+const fotos = [...document.querySelectorAll('.gallery-item img')];
+let atual = 0;
+
+function mostrarFoto(i) {
+  atual = (i + fotos.length) % fotos.length;
+  fotoImg.src = fotos[atual].src;
+  fotoImg.alt = fotos[atual].alt;
+}
+
+fotos.forEach((img, i) => img.closest('button').addEventListener('click', () => {
+  mostrarFoto(i);
+  foto.showModal();
+}));
+foto.querySelector('.foto-ant').addEventListener('click', () => mostrarFoto(atual - 1));
+foto.querySelector('.foto-prox').addEventListener('click', () => mostrarFoto(atual + 1));
+foto.querySelector('.foto-fechar').addEventListener('click', () => foto.close());
+foto.addEventListener('click', e => { if (e.target === foto) foto.close(); });
+foto.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') mostrarFoto(atual - 1);
+  if (e.key === 'ArrowRight') mostrarFoto(atual + 1);
+});

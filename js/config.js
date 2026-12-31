@@ -1,3 +1,26 @@
+// Hora local da barbearia, onde quer que o visitante esteja
+const horaRecife = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Recife' }));
+
+// "09:00 – 12:30" → ['09:00', '12:30']; "Fechado" é ignorado
+const turnosDoDia = ({ periods }) => periods.filter(p => /\d/.test(p)).map(p => p.split(/\s*[–-]\s*/));
+
+// Situação no momento, a partir dos horários do config.json (segunda a domingo)
+function situacaoAgora(hours, agora) {
+  const hoje = (agora.getDay() + 6) % 7;
+  const t = agora.getHours() * 60 + agora.getMinutes();
+  const min = h => { const [a, b] = h.split(':'); return a * 60 + Number(b); };
+  for (const [abre, fecha] of turnosDoDia(hours[hoje])) {
+    if (t < min(abre)) return `Abre hoje às ${abre}`;
+    if (t < min(fecha)) return `Aberto agora, até ${fecha}`;
+  }
+  for (let k = 1; k <= 7; k++) {
+    const dia = hours[(hoje + k) % 7];
+    const [turno] = turnosDoDia(dia);
+    if (turno) return `Fechado agora. Abre ${k === 1 ? 'amanhã' : dia.days.toLowerCase()} às ${turno[0]}`;
+  }
+  return '';
+}
+
 async function loadConfig() {
   try {
     const res = await fetch('data/config.json');
@@ -24,9 +47,9 @@ async function loadConfig() {
     const hoursContainer = document.getElementById('contact-hours');
     if (hoursContainer) {
       const dayMap = { 0: 6, 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5 };
-      const todayIndex = dayMap[new Date().getDay()];
+      const todayIndex = dayMap[horaRecife().getDay()];
       const header = `<div class="hours-header">
-            <span class="hours-header-icon" aria-hidden="true">🕐</span>
+            <span class="hours-header-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.500 2"/></svg></span>
             <span class="hours-header-label">Horários</span>
           </div>`;
       hoursContainer.innerHTML = header + hours
@@ -42,6 +65,13 @@ async function loadConfig() {
           </div>`;
         })
         .join('');
+    }
+
+    const statusEl = document.getElementById('hero-status');
+    if (statusEl) {
+      const atualizar = () => { statusEl.textContent = situacaoAgora(hours, horaRecife()); };
+      atualizar();
+      setInterval(atualizar, 60000);
     }
   } catch (err) {
     console.error('Erro ao carregar config.json:', err);
