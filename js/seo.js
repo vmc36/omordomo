@@ -28,6 +28,14 @@ async function loadSchema() {
       hasMap: document.getElementById('contact-map').href,
       openingHoursSpecification: config.hours.flatMap((h, i) => turnosDoDia(h).map(([opens, closes]) => (
         { '@type': 'OpeningHoursSpecification', dayOfWeek: dias[i], opens, closes }))),
+      // Feriados e datas fechadas dos próximos 12 meses
+      specialOpeningHoursSpecification: Array.from({ length: 366 }, (_, k) => {
+        const hoje = horaRecife();
+        return new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + k);
+      }).filter(dia => dataFechada(config.closed_dates || [], dia)).map(dia => {
+        const iso = [dia.getFullYear(), dia.getMonth() + 1, dia.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+        return { '@type': 'OpeningHoursSpecification', validFrom: iso, validThrough: iso, opens: '00:00', closes: '00:00' };
+      }),
       sameAs: ['https://www.instagram.com/omordomobarbearia', booksy_url],
       aggregateRating: {
         '@type': 'AggregateRating',
