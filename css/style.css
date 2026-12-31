@@ -1183,6 +1183,8 @@ html { scroll-padding-top: 76px; }
 @keyframes revela { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 -20px -20px 0); } }
 
 .service-price, .stat-num { font-variant-numeric: lining-nums; }
+.stat-num { font-size: clamp(30px, 2.9vw, 38px); white-space: nowrap; }
+.about-stats { gap: 36px; align-items: flex-end; }
 
 /* Serviços com a foto sempre visível */
 .services-grid { gap: 24px; }
@@ -1505,5 +1507,5 @@ html { scroll-padding-top: 76px; }
  .hero-content { padding-bottom: 84px; }
  .social-float { right: 14px; bottom: 16px; }
  .social-float a { width: 50px; height: 50px; }
- .float-instagram, .social-float .float-booksy { display: none; }
+ .social-float .float-instagram, .social-float .float-booksy { display: none; }
 }
